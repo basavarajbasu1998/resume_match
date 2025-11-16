@@ -1,0 +1,25 @@
+version: "3.9"
+
+services:
+  mongo:
+    image: mongo:latest
+    container_name: resume-mongo
+    restart: always
+    ports:
+      - "27017:27017"
+    volumes:
+      - resume_data:/data/db
+
+  fastapi:
+    build: .
+    container_name: resume-matcher-api
+    restart: always
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    depends_on:
+      - mongo
+
+volumes:
+  resume_data:
